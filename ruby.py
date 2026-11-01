@@ -3,6 +3,7 @@ from commands.general import general_command
 from commands.browser import browser_command
 from commands.system import system_command
 from commands.stopwatch import stopwatch_command
+from brain import conversar
 
 def limpiar_mensaje(mensaje):
     mensaje = mensaje.strip()
@@ -32,7 +33,7 @@ def responder(mensaje):
 
     mensaje = limpiar_mensaje(mensaje)
 
-     # 1. Cronómetro de Windows
+    # 1. Cronómetro de Windows
     respuesta = stopwatch_command(mensaje)
     if respuesta:
         return respuesta
@@ -61,16 +62,5 @@ def responder(mensaje):
     if respuesta:
         return respuesta
 
-    # 6. Conversación básica
-    mensaje_lower = mensaje.lower()
-
-    if "hola" in mensaje_lower:
-        return "¡Hola! ¿Cómo estás?"
-
-    if "cómo estás" in mensaje_lower or "como estas" in mensaje_lower:
-        return "Estoy funcionando perfectamente."
-
-    if "quién eres" in mensaje_lower or "quien eres" in mensaje_lower:
-        return "Soy Ruby, tu asistente virtual."
-
-    return "Todavía no sé cómo responder a eso."
+    # 6. Inteligencia artificial
+    return conversar(mensaje)
